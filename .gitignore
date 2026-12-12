@@ -2,3 +2,10 @@
 __pycache__/
 *.db
 .env
+vendor/
+output/
+screenshots/
+docs/prd.md
+docs/architecture.md
+docs/deployment.md
+docs/local-dev-setup.md

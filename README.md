@@ -3,27 +3,32 @@
 养老领域营销通用智能体：基于 LangGraph 二次开发，功能点设计为原子应用
 （可靠最小化功能），既可被智能体编排，也可通过 API/MCP 与其它系统对接。
 
-## 文档
-- 方案：养老营销通用智能体方案 v0.2（LangGraph 二开版）
-- 选型：养老营销开源系统功能对照表
+实施底座：CRMEB（营销底座）+ OpenSCRM（企微私域）+ vue-fabric-editor（海报编辑器），
+均为 Apache-2.0 / MIT 开源项目二次开发。
 
-## 阶段 0 技术验证原型（已通过，2026-12-12）
-`stage0_prototype.py`：LangGraph 1.3.3 状态图
-规划 → 原子应用生成内容包草稿 → 人工确认中断（L3）→ 原子应用发布。
+## 阶段 1（已落地验证，2026-12-12）
 
-验证结果：
-- 人工确认：发布前图暂停（interrupt），批准后继续、驳回后终止，两条路径均通过
-- 检查点续跑：状态写入 SQLite 检查点，进程退出后新进程恢复续跑（重启可恢复）
-- 原子应用契约：标识/版本/风险等级/幂等键，mock 实现，后续替换为 MCP 工具
+- `atoms.py`：原子应用注册表，统一契约（输入/输出 schema + 风险等级 L0–L3
+  + 幂等 + 结构化错误），已实现 14 个：
+  经营汇总、未缴查询、服务目录、催缴话术、一周内容包、
+  活动创建/报名/名单、卡券发放/统计、线索创建/查询/跟进话术/阶段推进
+- `agent_demo.py`：LangGraph 编排演示（月费催缴、一周营销内容包），
+  L3 动作人工确认中断，checkpoint 跨进程续跑
+- `demo_campaign.py`：开放日营销闭环演示（活动→报名→发券→线索漏斗→跟进）
+- `seed_test_data.py`：300 床位养老机构测试数据生成（导入 CRMEB）
+- `customize_h5.py`：H5 养老场景定制（服务配图、首页 DIY、隐藏默认分类）
+- `poster-templates/`：养老海报模板（vue-fabric-editor / fabric.js JSON）
+- `stage0_prototype.py`：阶段 0 技术验证原型（状态图+确认+续跑）
 
 运行：
 ```
-.venv/bin/python stage0_prototype.py start    # 运行到确认点暂停
-.venv/bin/python stage0_prototype.py approve  # 新进程恢复并批准
-.venv/bin/python stage0_prototype.py reject   # 新进程恢复并驳回
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python agent_demo.py start fee_reminder   # 运行到 L3 确认点暂停
+.venv/bin/python agent_demo.py approve              # 新进程恢复并批准
+.venv/bin/python agent_demo.py start weekly_package
+.venv/bin/python demo_campaign.py
 ```
-注：原型检查点用 SQLite，生产按方案换 Postgres。
 
-## 下一步（阶段 1）
-内容组 6 个 P0 原子应用接真实生成能力，跑通「一周营销内容包」闭环。
-待决策：试点站点、南山云对接深度。
+## 下一步（阶段 2）
+接大模型生成、原子应用暴露 REST/MCP、RAGFlow 知识库、企微真实对接。
+待决策：试点机构、南山云对接深度、大模型选型。

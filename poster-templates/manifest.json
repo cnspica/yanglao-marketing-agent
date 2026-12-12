@@ -1,0 +1,28 @@
+{
+  "templates": [
+    {
+      "id": "yanglao-chongyang",
+      "name": "重阳敬老活动",
+      "category": "节日活动",
+      "file": "yanglao-chongyang.json",
+      "width": 750,
+      "height": 1000
+    },
+    {
+      "id": "yanglao-open-day",
+      "name": "机构开放日",
+      "category": "获客引流",
+      "file": "yanglao-open-day.json",
+      "width": 750,
+      "height": 1000
+    },
+    {
+      "id": "yanglao-health-talk",
+      "name": "健康讲座",
+      "category": "健康科普",
+      "file": "yanglao-health-talk.json",
+      "width": 750,
+      "height": 1000
+    }
+  ]
+}
