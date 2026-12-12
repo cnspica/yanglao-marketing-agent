@@ -5,7 +5,4 @@ __pycache__/
 vendor/
 output/
 screenshots/
-docs/prd.md
-docs/architecture.md
-docs/deployment.md
-docs/local-dev-setup.md
+docs/

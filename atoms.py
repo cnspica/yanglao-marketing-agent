@@ -9,13 +9,26 @@
 契约不变。
 """
 
+import os
 import time
 from dataclasses import dataclass, field
 from typing import Callable
 
 import pymysql
 
-DB = dict(host="127.0.0.1", user="crmeb", password="crmeb_local_2026",
+def _db_password():
+    """本地口令只从环境变量或同目录 .env 读取，不写进代码仓库。"""
+    if os.environ.get("CRMEB_DB_PASSWORD"):
+        return os.environ["CRMEB_DB_PASSWORD"]
+    env_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+    if os.path.exists(env_file):
+        for line in open(env_file, encoding="utf-8"):
+            if line.startswith("CRMEB_DB_PASSWORD="):
+                return line.split("=", 1)[1].strip()
+    raise RuntimeError("缺少 CRMEB_DB_PASSWORD：请设置环境变量或在项目根目录 .env 中填写（见 .env.example）")
+
+DB = dict(host=os.environ.get("CRMEB_DB_HOST", "127.0.0.1"),
+          user=os.environ.get("CRMEB_DB_USER", "crmeb"), password=_db_password(),
           database="crmeb", charset="utf8mb4",
           cursorclass=pymysql.cursors.DictCursor)
 

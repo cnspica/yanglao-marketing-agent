@@ -90,10 +90,25 @@ def make_images():
     print("images done")
 
 
+def _mysql_env():
+    """口令走 MYSQL_PWD 环境变量，不出现在命令行参数和代码里。"""
+    env = dict(os.environ)
+    if not env.get("CRMEB_DB_PASSWORD"):
+        env_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+        if os.path.exists(env_file):
+            for line in open(env_file, encoding="utf-8"):
+                if line.startswith("CRMEB_DB_PASSWORD="):
+                    env["CRMEB_DB_PASSWORD"] = line.split("=", 1)[1].strip()
+    if not env.get("CRMEB_DB_PASSWORD"):
+        raise RuntimeError("缺少 CRMEB_DB_PASSWORD：请设置环境变量或在项目根目录 .env 中填写（见 .env.example）")
+    env["MYSQL_PWD"] = env["CRMEB_DB_PASSWORD"]
+    return env
+
+
 def sql(stmt):
     subprocess.run(
-        ["mysql", "-ucrmeb", "-pcrmeb_local_2026", "--default-character-set=utf8mb4",
-         "crmeb", "-e", stmt], check=True, capture_output=True)
+        ["mysql", "-ucrmeb", "--default-character-set=utf8mb4",
+         "crmeb", "-e", stmt], check=True, capture_output=True, env=_mysql_env())
 
 
 def update_db():
@@ -109,9 +124,9 @@ def update_db():
 
 def update_home_diy():
     out = subprocess.run(
-        ["mysql", "-ucrmeb", "-pcrmeb_local_2026", "--default-character-set=utf8mb4",
+        ["mysql", "-ucrmeb", "--default-character-set=utf8mb4",
          "-N", "-B", "crmeb", "-e", "SELECT home_data FROM eb_theme WHERE is_use=1 LIMIT 1;"],
-        check=True, capture_output=True, text=True)
+        check=True, capture_output=True, text=True, env=_mysql_env())
     data = json.loads(out.stdout.strip())
     for comp in data['value'].values():
         name = comp.get("name")

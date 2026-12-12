@@ -21,6 +21,7 @@
 - `stage0_prototype.py`：阶段 0 技术验证原型（状态图+确认+续跑）
 
 运行：
+本地运行前先把 `.env.example` 复制为 `.env` 并填入本地 CRMEB MySQL 口令（`.env` 不入仓）；代码不硬编码口令。
 ```
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python agent_demo.py start fee_reminder   # 运行到 L3 确认点暂停
