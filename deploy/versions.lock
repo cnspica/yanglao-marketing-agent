@@ -1,0 +1,7 @@
+# 上游底座锁定版本（2026-12-12 实测跑通）
+CRMEB_REPO=https://github.com/crmeb/CRMEB.git
+CRMEB_COMMIT=2cc408c858287123ac710f37e9c04af4c62115e1
+OPENSCRM_REPO=https://github.com/openscrm/api-server.git
+OPENSCRM_COMMIT=49cd82df3d56cf729c1a3cf58dc3a9d619be8983
+POSTER_REPO=https://github.com/nihaojob/vue-fabric-editor.git
+POSTER_COMMIT=b9ab0d2c1469e9240a991374d29290ba0c885622
